@@ -186,9 +186,7 @@ export function AppRoutes() {
         <Route
           path='/setting/pos/category'
           element={
-            <NonSuperuserGuard>
-              <POSCategoryListPage />
-            </NonSuperuserGuard>
+            <POSCategoryListPage />
           }
         />
 
@@ -196,33 +194,25 @@ export function AppRoutes() {
         <Route
           path='/setting/pos/menu'
           element={
-            <NonSuperuserGuard>
-              <POSMenuListPage />
-            </NonSuperuserGuard>
+            <POSMenuListPage />
           }
         />
         <Route
           path='/setting/pos/menu/create'
           element={
-            <NonSuperuserGuard>
-              <POSMenuCreatePage />
-            </NonSuperuserGuard>
+            <POSMenuCreatePage />
           }
         />
         <Route
           path='/setting/pos/menu/update/:id'
           element={
-            <NonSuperuserGuard>
-              <POSMenuUpdatePage />
-            </NonSuperuserGuard>
+            <POSMenuUpdatePage />
           }
         />
         <Route
           path='/setting/pos/menu/:id'
           element={
-            <NonSuperuserGuard>
-              <POSMenuDetailPage />
-            </NonSuperuserGuard>
+            <POSMenuDetailPage />
           }
         />
 

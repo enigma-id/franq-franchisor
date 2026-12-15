@@ -67,7 +67,7 @@ const createTableConfig = ({
       width: 60,
       class: "text-right",
       component: (row: UserDetail) =>
-        row.id === currentUserId ? null : (
+        row.id === currentUserId || !canManage ? null : (
           <Dropdown
             trigger={
               <button className="p-2 rounded-lg hover:bg-slate-100 transition-colors">

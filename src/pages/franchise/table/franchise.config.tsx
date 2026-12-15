@@ -130,26 +130,28 @@ const createTableConfig = ({
           position='end'
           contentClassName='dropdown-content z-[100] menu p-2 shadow-2xl bg-white rounded-2xl !w-56 border border-slate-100 mt-2'
         >
+          {onView && (
+            <Dropdown.Item
+              onSelect={() => onView?.(row)}
+              className='hover:bg-blue-50 hover:text-blue-600'
+            >
+              <button className='flex items-center py-1 gap-3 rounded-xl text-slate-700'>
+                <div className='w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600'>
+                  <Store className='w-4 h-4' />
+                </div>
+                <div className='flex flex-col items-start leading-tight'>
+                  <span className='font-bold text-[13px]'>
+                    Kelola Franchise
+                  </span>
+                  <span className='text-[11px] text-slate-400'>
+                    Lihat Franchise brand ini
+                  </span>
+                </div>
+              </button>
+            </Dropdown.Item>
+          )}
           {canManage && (
             <>
-              <Dropdown.Item
-                onSelect={() => onView?.(row)}
-                className='hover:bg-blue-50 hover:text-blue-600'
-              >
-                <button className='flex items-center py-1 gap-3 rounded-xl text-slate-700'>
-                  <div className='w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600'>
-                    <Store className='w-4 h-4' />
-                  </div>
-                  <div className='flex flex-col items-start leading-tight'>
-                    <span className='font-bold text-[13px]'>
-                      Kelola Franchise
-                    </span>
-                    <span className='text-[11px] text-slate-400'>
-                      Lihat Franchise brand ini
-                    </span>
-                  </div>
-                </button>
-              </Dropdown.Item>
               <Dropdown.Item
                 onSelect={() => onEdit?.(row)}
                 className='hover:bg-indigo-50 hover:text-indigo-600'

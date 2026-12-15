@@ -123,7 +123,10 @@ const createTableConfig = ({
       class: "text-right",
       align: "right",
       sortable: false,
-      component: (row: OutletDetail) => (
+      component: (row: OutletDetail) => {
+        if ((!canManage && !canManageUser && !canManageKasir)) return null;
+
+        return (
         <Dropdown
           trigger={
             <button className='p-2 rounded-lg hover:bg-slate-100 transition-colors'>
@@ -206,7 +209,8 @@ const createTableConfig = ({
             </Dropdown.Item>
           )}
         </Dropdown>
-      ),
+        );
+      },
     },
   },
 });

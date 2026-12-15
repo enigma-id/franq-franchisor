@@ -74,7 +74,10 @@ const createTableConfig = ({
       sortable: false,
       class: "text-right",
       align: "right",
-      component: (row: OutletUserRow) => (
+      component: (row: OutletUserRow) => {
+        if (!canManage) return null;
+
+        return (
         <Dropdown
           trigger={
             <button className='p-2 rounded-lg hover:bg-slate-100 transition-colors'>
@@ -121,7 +124,8 @@ const createTableConfig = ({
             </Dropdown.Item>
           )}
         </Dropdown>
-      ),
+        );
+      },
     },
   },
 });
