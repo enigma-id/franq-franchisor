@@ -47,16 +47,17 @@ export const UserGroupForm: React.FC<UserGroupFormProps> = ({
   const isLoading =
     permissionsResult?.isLoading || permissionsResult?.isFetching;
 
-  // Kelompokkan permission menjadi service → { module: PermissionItem[] }
+  // Kelompokkan permission menjadi menu (service) → { submenu (module): PermissionItem[] }
   const services = useMemo(() => {
     const map: Record<string, Record<string, PermissionItem[]>> = {};
     for (const group of groups) {
       for (const perm of group.permissions) {
         if (!perm.is_active && perm.is_active !== undefined) continue;
-        const svc = perm.service || perm.application || "other";
-        if (!map[svc]) map[svc] = {};
-        if (!map[svc][perm.module]) map[svc][perm.module] = [];
-        map[svc][perm.module].push(perm);
+        const menu = perm.application || "other";
+        const submenu = perm.service || perm.module || "other";
+        if (!map[menu]) map[menu] = {};
+        if (!map[menu][submenu]) map[menu][submenu] = [];
+        map[menu][submenu].push(perm);
       }
     }
     return map;
@@ -176,7 +177,7 @@ export const UserGroupForm: React.FC<UserGroupFormProps> = ({
                         />
                       </div>
                       <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-                        {humanizeLabel(service)} Service
+                        {humanizeLabel(service)}
                       </h4>
                     </div>
                     <div className="flex items-center space-x-4">
@@ -204,6 +205,10 @@ export const UserGroupForm: React.FC<UserGroupFormProps> = ({
                   {isServiceExpanded && (
                     <div className="divide-y divide-gray-100 border-t border-gray-100">
                       {Object.entries(modules).map(([module, perms]) => {
+                        const submenuLabel =
+                          perms.find((p) => p.action === "read")?.note ||
+                          perms[0]?.note ||
+                          humanizeLabel(module);
                         const isAllModuleSelected = perms.every((p) =>
                           currentPermissionIds.includes(p.id),
                         );
@@ -237,7 +242,7 @@ export const UserGroupForm: React.FC<UserGroupFormProps> = ({
                                 htmlFor={`mod-${service}-${module}`}
                                 className="ml-3 text-xs font-semibold text-gray-800 capitalize cursor-pointer"
                               >
-                                {humanizeLabel(module)}
+                                {submenuLabel}
                               </label>
                             </div>
 

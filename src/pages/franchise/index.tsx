@@ -13,8 +13,8 @@ import { useEnigmaUI } from "@/components";
 import { FranchiseForm } from "./components/FranchiseForm";
 import { FranchiseOwnerForm } from "./components/FranchiseOwnerForm";
 import { Building2, Save, UserPlus, UserRound } from "lucide-react";
-import { useIsSuperuser, useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useIsSuperuser, useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import type {
   FranchisorCreateRequest,
   FranchisorRow,
@@ -26,8 +26,8 @@ type DrawerMode = "create" | "edit";
 const FranchiseListPage: React.FC = () => {
   const navigate = useNavigate();
   const isSuperuser = useIsSuperuser();
-  const canManage = useCan(ACTION.user);
-  const canManageUser = useCan(ACTION.user);
+  const canManage = useCanManage(MENU.franchise);
+  const canManageUser = useCanManage(MENU.franchise);
   const { showToast } = useEnigmaUI();
   const {
     create,

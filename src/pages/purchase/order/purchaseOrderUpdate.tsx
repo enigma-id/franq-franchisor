@@ -8,15 +8,15 @@ import { useEnigmaUI } from "@/components";
 
 import { Save, RefreshCw } from "lucide-react";
 import { Button, Loading } from "@/components/ui";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 const PurchaseOrderUpdatePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { show, showResult, update, updateResult } = usePurchaseOrder();
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.purchaseOrder);
+  const canManage = useCanManage(MENU.purchaseOrder);
   const { isLoading: isUpdating, isSuccess } = updateResult;
 
   useEffect(() => {

@@ -7,14 +7,12 @@ import { formatCurrency, getTypeVariant } from "@/utils";
 import type { InventoryItemDetail } from "@/services/types";
 import { Package, Factory } from "lucide-react";
 
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
 
 const InventoryItemDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { show, showResult } = useInventoryItem();
-  const canManage = useCan(ACTION.inventory);
+  const canManage = true;
   const { isLoading, data } = showResult;
 
   const item = data?.data as InventoryItemDetail;

@@ -11,13 +11,13 @@ import type { SupplierDetail } from "@/services/types/supplier";
 import TableFilter from "./table/supplier.filter";
 import { Modal, useEnigmaUI } from "@/components";
 import { useSupplier } from "@/services/supplier/hooks";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 const SupplierListPage: React.FC = () => {
   const navigate = useNavigate();
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.supplier);
+  const canManage = useCanManage(MENU.supplier);
 
   const {
     remove,

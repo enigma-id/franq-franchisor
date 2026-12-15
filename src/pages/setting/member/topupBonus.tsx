@@ -9,13 +9,13 @@ import type { TableConfig } from "@/services/table/const";
 import { useMemberTopupBonus } from "@/services/member/hooks";
 import { useAppSelector } from "@/hooks";
 import type { TopupBonusDetail } from "@/services/types/pos";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 const TopupBonusPage: React.FC = () => {
   const FormState = useAppSelector((s) => s.form);
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.memberTopup);
+  const canManage = useCanManage(MENU.topupBonus);
 
   const {
     create,

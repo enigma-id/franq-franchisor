@@ -10,8 +10,6 @@ import type {
   InventoryItemUpdateRequest,
 } from "@/services/types";
 import { InventoryItemForm } from "./components/itemForm";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
 
 export function InventoryItemUpdate() {
   const { id } = useParams<{ id: string }>();
@@ -20,7 +18,7 @@ export function InventoryItemUpdate() {
   const { isLoading: isLoadingDetail, data: detailData } = showResult;
   const { isLoading: isUpdating, isSuccess } = updateResult;
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.inventory);
+  const canManage = true;
 
   useEffect(() => {
     if (id) {

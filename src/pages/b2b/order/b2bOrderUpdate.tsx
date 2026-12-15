@@ -7,13 +7,13 @@ import { useB2BOrder } from "@/services/b2b/hooks";
 import { Save } from "lucide-react";
 import { useEnigmaUI } from "@/components";
 import { B2BOrderForm } from "./components/b2bOrderForm";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 export function B2BOrderUpdate() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const canManage = useCan(ACTION.b2b);
+  const canManage = useCanManage(MENU.b2bOrder);
   const { showToast } = useEnigmaUI();
 
   const { update, updateResult, show, showResult } = useB2BOrder();

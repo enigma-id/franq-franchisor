@@ -10,8 +10,8 @@ import type { CustomerDetail } from "@/services/types/customer";
 import TableFilter from "./table/customer.filter";
 import { useEnigmaUI } from "@/components";
 import { useCustomer } from "@/services/customer/hooks";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import {
   CustomerForm,
   type CustomerFormData,
@@ -21,7 +21,7 @@ type DrawerMode = "create" | "edit";
 
 const CustomerListPage: React.FC = () => {
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.b2b);
+  const canManage = useCanManage(MENU.customer);
 
   const {
     create,

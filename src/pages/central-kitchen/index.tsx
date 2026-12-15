@@ -11,13 +11,13 @@ import TableFilter from "./table/central_ktichen.filter";
 import type { SalesOrderDetail } from "@/services/types";
 import { useEnigmaUI } from "@/components";
 import { useSalesOrder } from "@/services/sales/hooks";
-import { useCan, useIsSuperuser } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage, useIsSuperuser } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 export default function CentralKitchen() {
   const navigate = useNavigate();
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.salesOrder);
+  const canManage = useCanManage(MENU.salesOrder);
   const isSuperuser = useIsSuperuser();
   const {
     publish: publishItem,

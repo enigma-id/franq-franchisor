@@ -168,13 +168,62 @@ export const outletApi = createApi({
 
     /**
      * PUT /outlet/:id
-     * Deactive outlet
+     * Deactive outlet type
      */
     deactivateOutletType: builder.mutation({
       query: ({ id, ...payload }) => ({
         url: `/outlet/type/${id}/deactivate`,
         method: "PUT",
         body: payload,
+      }),
+    }),
+
+    // ── /outlet/:outlet_id/users (kasir/operator outlet, proxy gRPC franchise) ──
+
+    getOutletUsers: builder.query({
+      query: ({ outlet_id, ...params }) => ({
+        url: `/outlet/${outlet_id}/users`,
+        method: "GET",
+        params,
+      }),
+    }),
+
+    createOutletUser: builder.mutation({
+      query: ({ outlet_id, ...payload }) => ({
+        url: `/outlet/${outlet_id}/users`,
+        method: "POST",
+        body: payload,
+      }),
+    }),
+
+    updateOutletUser: builder.mutation({
+      query: ({ outlet_id, id, ...payload }) => ({
+        url: `/outlet/${outlet_id}/users/${id}`,
+        method: "PUT",
+        body: payload,
+      }),
+    }),
+
+    activateOutletUser: builder.mutation({
+      query: ({ outlet_id, id, ...payload }) => ({
+        url: `/outlet/${outlet_id}/users/${id}/activate`,
+        method: "PUT",
+        body: payload,
+      }),
+    }),
+
+    deactivateOutletUser: builder.mutation({
+      query: ({ outlet_id, id, ...payload }) => ({
+        url: `/outlet/${outlet_id}/users/${id}/deactivate`,
+        method: "PUT",
+        body: payload,
+      }),
+    }),
+
+    deleteOutletUser: builder.mutation({
+      query: ({ outlet_id, id }) => ({
+        url: `/outlet/${outlet_id}/users/${id}`,
+        method: "DELETE",
       }),
     }),
   }),
@@ -196,4 +245,11 @@ export const {
   useDeleteOutletTypeMutation,
   useActivateOutletTypeMutation,
   useDeactivateOutletTypeMutation,
+
+  useLazyGetOutletUsersQuery,
+  useCreateOutletUserMutation,
+  useUpdateOutletUserMutation,
+  useActivateOutletUserMutation,
+  useDeactivateOutletUserMutation,
+  useDeleteOutletUserMutation,
 } = outletApi;

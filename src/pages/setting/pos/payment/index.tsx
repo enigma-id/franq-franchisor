@@ -23,8 +23,8 @@ import { usePaymentMethod } from "@/services/payment-method/hooks";
 import { UpdateOutletTypeModal } from "./components/UpdateOutletTypeModal";
 import type { SelectOptionValue } from "@/services/types/table";
 import { getOptionByValue } from "@/utils/helper";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 const providerOptions = {
   franchise: [
@@ -58,7 +58,7 @@ const typeOptions = [
 const PaymentMethodListPage: React.FC = () => {
   const FormState = useAppSelector((s) => s.form);
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.paymentMethod);
+  const canManage = useCanManage(MENU.posPayment);
 
   const {
     create,

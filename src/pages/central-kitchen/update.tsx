@@ -7,14 +7,14 @@ import { useSalesOrder } from "@/services/sales/hooks";
 import { Save } from "lucide-react";
 import { useEnigmaUI } from "@/components";
 import { CentralKitchenForm } from "./components/centralKitchenForm";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 export function CentralKitchenUpdate() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.salesOrder);
+  const canManage = useCanManage(MENU.salesOrder);
 
   const { update, updateResult, show, showResult } = useSalesOrder();
   const { data: initialData, isLoading: isLoadingData } = showResult;

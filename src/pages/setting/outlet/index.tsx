@@ -12,15 +12,15 @@ import type { TableConfig } from "@/services/table/const";
 import { OutletUserForm } from "./components/OutletUserForm";
 import { OutletForm } from "./components/outletForm";
 import type { OutletCreateRequest, OutletDetail } from "@/services/types/outlet.ts";
-import { useCan, useFranchisorType } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage, useFranchisorType } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import { useUser } from "@/services/user/hooks";
 import { UserRound, Save, Store, Plus } from "lucide-react";
 
 const OutletListPage: React.FC = () => {
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.outlet);
-  const canManageUser = useCan(ACTION.user);
+  const canManage = useCanManage(MENU.outlet);
+  const canManageUser = useCanManage(MENU.outlet);
   const franchisorType = useFranchisorType();
 
   const {

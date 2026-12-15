@@ -21,8 +21,8 @@ import ReceivingPlanPrint from "@/components/app/print/receiving-plan";
 import ReceivingDocPrint from "@/components/app/print/receiving-doc";
 import { useReceiving, useReceivingPlan } from "@/services/warehouse/hooks";
 import type { Receiving, ReceivingPlanDetail } from "@/services/types";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import { formatDate, formatDateTime, getStatusVariant } from "@/utils";
 import { usePrintWindow } from "@/utils/usePrintWindow";
 
@@ -36,7 +36,7 @@ export default function ReceivingPlanDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.receiving);
+  const canManage = useCanManage(MENU.receivingPlan);
 
   const { open: openPrint } = usePrintWindow({
     title: "Print Receiving",

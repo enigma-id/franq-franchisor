@@ -7,15 +7,13 @@ import { useInventoryCatalog } from "@/services/inventory/hooks";
 import { Button, Loading, useEnigmaUI } from "@/components";
 import { Save, RefreshCw } from "lucide-react";
 import type { InventoryCatalogDetail } from "@/services/types";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
 
 const InventoryCatalogUpdatePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { show, showResult, update, updateResult } = useInventoryCatalog();
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.catalog);
+  const canManage = true;
   const { isLoading: isUpdating, isSuccess } = updateResult;
 
   useEffect(() => {

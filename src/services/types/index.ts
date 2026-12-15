@@ -7,6 +7,7 @@ export * from "./deliveryPlan";
 export * from "./franchisor";
 export * from "./inventory";
 export * from "./outlet";
+export * from "./outletUser";
 export * from "./permission";
 export * from "./pos";
 export * from "./product";

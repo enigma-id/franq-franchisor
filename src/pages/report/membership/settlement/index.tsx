@@ -13,8 +13,7 @@ import type { TableConfig } from "@/services/table/const";
 import { useMembershipReport } from "@/services/report/hooks";
 import type { MembershipSettlementRow } from "@/services/types";
 import { Page } from "@/components/app/layout";
-import { useCan, useIsSuperuser } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useIsSuperuser } from "@/utils/permission";
 
 /**
  * Body report reusable — dipakai halaman Settlement standalone dan tab di
@@ -27,9 +26,8 @@ export function MembershipSettlementReport({
 }) {
   const navigate = useNavigate();
   const isSuperuser = useIsSuperuser();
-  const canSettleAction = useCan(ACTION.membershipSettlementSettle);
-  // Aksi settle/unsettle/reconcile di BE: slug aksi + wajib superuser.
-  const canSettle = isSuperuser && canSettleAction;
+  // Aksi settle/unsettle/reconcile di BE: wajib superuser.
+  const canSettle = isSuperuser;
   const lockOutlet = !!outletId;
 
   const [selectedRow, setSelectedRow] =

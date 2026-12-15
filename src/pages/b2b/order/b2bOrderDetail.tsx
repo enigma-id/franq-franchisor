@@ -23,14 +23,14 @@ import {
   XCircle,
 } from "lucide-react";
 import type { B2BOrderDetail } from "@/services/types";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 const B2BOrderDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const canManage = useCan(ACTION.b2b);
-  const canCancel = useCan(ACTION.b2bCancel);
+  const canManage = useCanManage(MENU.b2bOrder);
+  const canCancel = useCanManage(MENU.b2bOrder);
 
   const { showToast } = useEnigmaUI();
   const {

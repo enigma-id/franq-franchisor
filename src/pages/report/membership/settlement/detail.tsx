@@ -7,8 +7,7 @@ import { Badge, Button, Loading } from "@/components/ui";
 import { useMembershipReport } from "@/services/report/hooks";
 import type { MembershipSettlementRow } from "@/services/types";
 import { currencyFormat, formatDate, formatDateTime } from "@/utils";
-import { useCan, useIsSuperuser } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useIsSuperuser } from "@/utils/permission";
 import SettlementActionModals from "./components/SettlementActionModals";
 import type { SettlementAction } from "./table/settlement.config";
 import { CheckCircle2, ListOrdered, RefreshCw, XCircle } from "lucide-react";
@@ -36,9 +35,8 @@ export default function MembershipSettlementDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const isSuperuser = useIsSuperuser();
-  const canSettleAction = useCan(ACTION.membershipSettlementSettle);
-  // Aksi settle/unsettle/reconcile di BE: slug aksi + wajib superuser.
-  const canSettle = isSuperuser && canSettleAction;
+  // Aksi settle/unsettle/reconcile di BE: wajib superuser.
+  const canSettle = isSuperuser;
 
   const [action, setAction] = useState<SettlementAction | null>(null);
 

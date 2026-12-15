@@ -6,14 +6,12 @@ import { Badge, Button, Loading } from "@/components";
 import { formatCurrency, formatDateTime, getTypeVariant } from "@/utils";
 import type { InventoryCatalogDetail } from "@/services/types";
 import { Package, DollarSign, Factory, Calendar } from "lucide-react";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
 
 const InventoryCatalogDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { show, showResult } = useInventoryCatalog();
-  const canManage = useCan(ACTION.catalog);
+  const canManage = true;
   const { isLoading, data } = showResult;
 
   const catalog = data?.data as InventoryCatalogDetail;

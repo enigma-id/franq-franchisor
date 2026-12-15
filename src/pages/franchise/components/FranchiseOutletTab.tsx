@@ -9,8 +9,9 @@ import { useUser } from "@/services/user/hooks";
 import { useEnigmaUI } from "@/components";
 import { OutletUserForm } from "@/pages/setting/outlet/components/OutletUserForm";
 import { OutletForm } from "@/pages/setting/outlet/components/outletForm";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import OutletKasirDrawer from "./OutletKasirDrawer";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import { UserRound, Save, Plus, Store } from "lucide-react";
 import type {
   OutletCreateRequest,
@@ -35,8 +36,9 @@ const FranchiseOutletTab: React.FC<FranchiseOutletTabProps> = ({
   franchiseName,
   franchiseType,
 }) => {
-  const canManage = useCan(ACTION.outlet);
-  const canManageUser = useCan(ACTION.user);
+  const canManage = useCanManage(MENU.franchise);
+  const canManageUser = useCanManage(MENU.franchise);
+  const canManageKasir = canManage && franchiseType === "outlet";
   const { openModal, closeModal, showToast } = useEnigmaUI();
 
   const {
@@ -63,6 +65,9 @@ const FranchiseOutletTab: React.FC<FranchiseOutletTabProps> = ({
   const [userEditData, setUserEditData] = useState<any | null>(null);
   const [userLoading, setUserLoading] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+
+  // Drawer kelola kasir outlet (khusus franchise type outlet)
+  const [kasirOutlet, setKasirOutlet] = useState<OutletDetail | null>(null);
 
   // Drawer tambah/edit outlet
   const [outletDrawerOpen, setOutletDrawerOpen] = useState(false);
@@ -161,8 +166,10 @@ const FranchiseOutletTab: React.FC<FranchiseOutletTabProps> = ({
         onRemove: (row: OutletDetail) => openDelete(row),
         onToggleActive: (row: any) => handleToggleActive(row),
         onManageUser: (row: any) => handleManageUser(row),
+        onManageKasir: (row: any) => setKasirOutlet(row),
         canManage,
         canManageUser,
+        canManageKasir,
         // Scope ke brand ini.
         filter: { franchisor_id: franchisorId },
       }),
@@ -170,6 +177,7 @@ const FranchiseOutletTab: React.FC<FranchiseOutletTabProps> = ({
       franchisorId,
       canManage,
       canManageUser,
+      canManageKasir,
       handleToggleActive,
       openEditOutlet,
     ],
@@ -337,6 +345,13 @@ const FranchiseOutletTab: React.FC<FranchiseOutletTabProps> = ({
           <Table.Pagination />
         </div>
       </div>
+
+      {/* Drawer: kelola kasir outlet (khusus franchise type outlet) */}
+      <OutletKasirDrawer
+        open={!!kasirOutlet}
+        outlet={kasirOutlet}
+        onClose={() => setKasirOutlet(null)}
+      />
 
       {/* Drawer: update user outlet */}
       <Drawer

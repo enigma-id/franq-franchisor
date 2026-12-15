@@ -4,6 +4,14 @@
  * @param requiredPermission - Permission slug to check
  * @returns boolean - true if user has permission OR if user has no usergroup (super admin)
  */
+const matchesPermission = (granted: string, required: string): boolean => {
+  if (granted === "*" || granted === required) return true;
+  if (granted.endsWith(".*")) {
+    return required.startsWith(granted.slice(0, -1));
+  }
+  return false;
+};
+
 export const hasPermission = (
   userPermissions: string[] | undefined,
   requiredPermission: string
@@ -18,7 +26,9 @@ export const hasPermission = (
     return false;
   }
 
-  return userPermissions.includes(requiredPermission);
+  return userPermissions.some((perm) =>
+    matchesPermission(perm, requiredPermission)
+  );
 };
 
 /**
@@ -41,7 +51,9 @@ export const hasAnyPermission = (
     return false;
   }
 
-  return requiredPermissions.some((perm) => userPermissions.includes(perm));
+  return requiredPermissions.some((required) =>
+    userPermissions.some((granted) => matchesPermission(granted, required))
+  );
 };
 
 /**
@@ -64,35 +76,14 @@ export const hasAllPermissions = (
     return false;
   }
 
-  return requiredPermissions.every((perm) => userPermissions.includes(perm));
-};
-
-/**
- * Check if user has manage or readonly permission for a module
- * @param userPermissions - Array of permission slugs from user's usergroup
- * @param module - Module name (e.g., "item", "receiving plan", "delivery")
- * @returns boolean - true if user has access OR if user has no usergroup (super admin)
- */
-export const hasModuleAccess = (
-  userPermissions: string[] | undefined,
-  module: string
-): boolean => {
-  // Jika user tidak punya usergroup (undefined/null), berarti super admin - akses semua
-  if (userPermissions === undefined || userPermissions === null) {
-    return true;
-  }
-
-  // Jika array kosong, berarti tidak punya permission
-  if (userPermissions.length === 0) {
-    return false;
-  }
-
-  const managePerm = `svc-warehouse.${module}.manage`;
-  const readonlyPerm = `svc-warehouse.${module}.readonly`;
-  return hasAnyPermission(userPermissions, [managePerm, readonlyPerm]);
+  return requiredPermissions.every((required) =>
+    userPermissions.some((granted) => matchesPermission(granted, required))
+  );
 };
 
 import { useAppSelector } from "@/hooks";
+import { MENU, manageSlug, type MenuSlug } from "./permissions";
+import type { User } from "@/services/types/auth";
 
 /**
  * Hook: ambil permission slugs dari session user.
@@ -131,52 +122,73 @@ export const useIsMitraAccess = (): boolean => {
 };
 
 /**
- * Hook: cek user punya satu slug permission.
- * @param slug - Permission slug (biasanya dari konstanta MENU / ACTION).
- * @returns boolean (super admin → true).
+ * Cek akses page: user punya `<page>.read` ATAU `<page>.manage`
+ * (manage dianggap boleh membuka page).
+ * Super admin (permissions undefined/null) → selalu true.
  */
-export const useCan = (slug: string): boolean =>
-  hasPermission(useUserPermissions(), slug);
+export const hasPageAccess = (
+  userPermissions: string[] | undefined,
+  pageSlug: string
+): boolean => {
+  return (
+    hasPermission(userPermissions, pageSlug) ||
+    hasPermission(userPermissions, manageSlug(pageSlug))
+  );
+};
+
+/** Cek akses page untuk salah satu slug (OR). */
+export const hasAnyPageAccess = (
+  userPermissions: string[] | undefined,
+  pageSlugs: string[]
+): boolean => {
+  if (userPermissions === undefined || userPermissions === null) {
+    return true;
+  }
+  return pageSlugs.some((slug) =>
+    hasPageAccess(userPermissions, slug)
+  );
+};
 
 /**
- * Hook: cek user punya salah satu dari beberapa slug (OR).
- * @param slugs - Array permission slug.
- * @returns boolean (super admin → true).
+ * Hook: cek user boleh akses page (read atau manage).
+ * @param slug - Slug read page (MENU.*).
  */
-export const useCanAny = (slugs: string[]): boolean =>
-  hasAnyPermission(useUserPermissions(), slugs);
+export const useCanRead = (slug: string): boolean =>
+  hasPageAccess(useUserPermissions(), slug);
 
-import { MENU, type MenuSlug } from "./permissions";
-import type { User } from "@/services/types/auth";
+/**
+ * Hook: cek user boleh akses salah satu page (OR).
+ */
+export const useCanReadAny = (slugs: string[]): boolean =>
+  hasAnyPageAccess(useUserPermissions(), slugs);
+
+/**
+ * Hook: cek user punya permission manage page.
+ * @param slug - Slug read page (MENU.*); suffix `.read` diganti `.manage`.
+ */
+export const useCanManage = (slug: string): boolean =>
+  hasPermission(useUserPermissions(), manageSlug(slug));
 
 /**
  * Urutan prioritas halaman default (pertama yang diizinkan user dipakai).
  * Sesuai urutan menu sidebar — dashboard di depan kalau diizinkan.
  */
 export const ROUTE_BY_PERMISSION: Array<{ slug: MenuSlug; path: string }> = [
-  { slug: MENU.dashboard, path: "/dashboard" },
   { slug: MENU.b2bOrder, path: "/b2b/order" },
+  { slug: MENU.customer, path: "/customer" },
   { slug: MENU.withdrawal, path: "/withdrawal" },
   { slug: MENU.outletTopup, path: "/outlet-topup" },
-  { slug: MENU.inventoryItem, path: "/inventory/item" },
-  { slug: MENU.inventoryCatalog, path: "/inventory/catalog" },
   { slug: MENU.supplier, path: "/purchase/supplier" },
   { slug: MENU.purchaseOrder, path: "/purchase/order" },
   { slug: MENU.deliveryPlan, path: "/warehouse/delivery-plan" },
   { slug: MENU.receivingPlan, path: "/warehouse/receiving-plan" },
-  { slug: MENU.reportPosOutstanding, path: "/report/pos/outstanding" },
-  { slug: MENU.reportMitraSettlement, path: "/report/mitra/settlement" },
+  { slug: MENU.reportOutlet, path: "/report/outlet" },
   { slug: MENU.reportB2BSettlement, path: "/report/b2b/settlement" },
+  { slug: MENU.reportB2BProductSales, path: "/report/b2b/product-sales" },
+  { slug: MENU.reportB2BProductItem, path: "/report/b2b/product-item" },
   { slug: MENU.reportInventoryMaterialSales, path: "/report/inventory/material-sales" },
   { slug: MENU.reportWarehouseStock, path: "/report/inventory/warehouse-stock" },
-  { slug: MENU.reportOutletMap, path: "/report/mitra/outlet-maps" },
   { slug: MENU.reportMembership, path: "/report/membership" },
-  { slug: MENU.reportMembershipSaldoLog, path: "/report/membership/saldo-log" },
-  { slug: MENU.reportMembershipPointLog, path: "/report/membership/point-log" },
-  {
-    slug: MENU.reportMembershipSettlement,
-    path: "/report/membership/settlement",
-  },
   { slug: MENU.outlet, path: "/setting/outlet" },
   { slug: MENU.posCategory, path: "/setting/pos/category" },
   { slug: MENU.posMenu, path: "/setting/pos/menu" },
@@ -199,6 +211,7 @@ export function resolveDefaultRoute(
     return "/dashboard"; // super admin
   }
   return (
-    ROUTE_BY_PERMISSION.find((r) => perms.includes(r.slug))?.path ?? "/dashboard"
+    ROUTE_BY_PERMISSION.find((r) => hasPageAccess(perms, r.slug))?.path ??
+    "/dashboard"
   );
 }

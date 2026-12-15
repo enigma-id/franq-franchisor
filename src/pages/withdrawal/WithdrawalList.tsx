@@ -10,14 +10,14 @@ import type { WithdrawalRequest } from "@/services/types";
 import { useWithdrawal } from "@/services/withdrawal/hooks";
 import TableFilter from "./table/withdrawal.filter";
 import { useEnigmaUI } from "@/components";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 type ActionType = "approve" | "reject";
 
 export default function WithdrawalList() {
   useDocumentMeta("Permintaan Penarikan | Sukabread Franchisee", "");
-  const canManage = useCan(ACTION.withdrawalRequest);
+  const canManage = useCanManage(MENU.withdrawal);
   const { showToast } = useEnigmaUI();
   const { approve, approveResult, reject, rejectResult } = useWithdrawal();
   const [selectedRow, setSelectedRow] = useState<WithdrawalRequest | null>(

@@ -9,8 +9,6 @@ import useTable from "@/services/table/hooks";
 import type { TableConfig } from "@/services/table/const";
 import { useInventoryItem } from "@/services/inventory/hooks";
 import type { InventoryItemDetail } from "@/services/types";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
 
 import createTableConfig from "./table/item.config";
 import TableFilter from "./table/item.filter";
@@ -18,7 +16,7 @@ import TableFilter from "./table/item.filter";
 export function InventoryItem() {
   const navigate = useNavigate();
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.inventory);
+  const canManage = true;
   const {
     remove: removeItem,
     removeResult: removeItemResult,

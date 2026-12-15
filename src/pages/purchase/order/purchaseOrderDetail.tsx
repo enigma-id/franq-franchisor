@@ -19,8 +19,8 @@ import {
 } from "lucide-react";
 import { usePurchaseOrderGuards } from "@/hooks";
 import { GuardedButton } from "@/components/app";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 export default function PurchaseOrderDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -131,7 +131,7 @@ export default function PurchaseOrderDetailPage() {
 
   const data = detail?.data as PurchaseOrderDetail;
   const guards = usePurchaseOrderGuards(data);
-  const canManage = useCan(ACTION.purchaseOrder);
+  const canManage = useCanManage(MENU.purchaseOrder);
 
   return (
     <Page className='h-full flex flex-col min-h-0 bg-slate-50'>

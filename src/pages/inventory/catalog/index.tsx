@@ -12,13 +12,11 @@ import createTableConfig from "./table/catalog.config";
 import TableFilter from "./table/catalog.filter";
 import type { InventoryCatalogDetail } from "@/services/types/inventory";
 import type { TableConfig } from "@/services/table/const";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
 
 const InventoryCatalogListPage: React.FC = () => {
   const navigate = useNavigate();
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.catalog);
+  const canManage = true;
   const {
     remove: removeCatalog,
     removeResult: removeCatalogResult,

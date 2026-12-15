@@ -24,8 +24,8 @@ import type {
   SalesOrderItemDetail,
 } from "@/services/types/sales";
 import { useSalesOrderGuards } from "@/hooks";
-import { useCan, useIsSuperuser } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage, useIsSuperuser } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import {
   ArrowLeft,
   Store,
@@ -89,7 +89,7 @@ export default function CentralKitchenDetailPage() {
   };
 
   const guards = useSalesOrderGuards(order);
-  const canManage = useCan(ACTION.salesOrder);
+  const canManage = useCanManage(MENU.salesOrder);
   const isSuperuser = useIsSuperuser();
   const { open: openPrint } = usePrintWindow({
     title: "Print Preview",

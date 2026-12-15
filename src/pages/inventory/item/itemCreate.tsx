@@ -6,13 +6,11 @@ import { useInventoryItem } from "@/services/inventory/hooks";
 import { useNavigate } from "react-router-dom";
 import { Button, Loading, useEnigmaUI } from "@/components";
 import { Save } from "lucide-react";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
 
 const InventoryItemCreatePage: React.FC = () => {
   const navigate = useNavigate();
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.inventory);
+  const canManage = true;
   const { create, createResult } = useInventoryItem();
   const { isLoading: isCreating, isSuccess } = createResult;
 

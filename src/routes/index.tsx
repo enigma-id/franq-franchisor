@@ -169,15 +169,8 @@ export function AppRoutes() {
         {/* Root "/" → redirect ke route pertama yang diizinkan (bukan selalu /dashboard). */}
         <Route path='/' element={<FirstAllowedRedirect />} />
 
-        {/* Dashboard */}
-        <Route
-          path='/dashboard'
-          element={
-            <PermissionGuard permission={MENU.dashboard}>
-              <DashboardPage />
-            </PermissionGuard>
-          }
-        />
+        {/* Dashboard — selalu bisa diakses semua user authenticated (tanpa permission) */}
+        <Route path='/dashboard' element={<DashboardPage />} />
 
         {/* Setting - Outlet (khusus NON-superuser; superuser kelola via /franchise) */}
         <Route
@@ -251,66 +244,50 @@ export function AppRoutes() {
         <Route
           path='/inventory/item'
           element={
-            <PermissionGuard permission={MENU.inventoryItem}>
-              <InventoryItemListPage />
-            </PermissionGuard>
+            <InventoryItemListPage />
           }
         />
         <Route
           path='/inventory/item/create'
           element={
-            <PermissionGuard permission={MENU.inventoryItem}>
-              <InventoryItemCreatePage />
-            </PermissionGuard>
+            <InventoryItemCreatePage />
           }
         />
         <Route
           path='/inventory/item/:id'
           element={
-            <PermissionGuard permission={MENU.inventoryItem}>
-              <InventoryItemDetailPage />
-            </PermissionGuard>
+            <InventoryItemDetailPage />
           }
         />
         <Route
           path='/inventory/item/update/:id'
           element={
-            <PermissionGuard permission={MENU.inventoryItem}>
-              <InventoryItemUpdatePage />
-            </PermissionGuard>
+            <InventoryItemUpdatePage />
           }
         />
 
         <Route
           path='/inventory/catalog'
           element={
-            <PermissionGuard permission={MENU.inventoryCatalog}>
-              <InventoryCatalogListPage />
-            </PermissionGuard>
+            <InventoryCatalogListPage />
           }
         />
         <Route
           path='/inventory/catalog/create'
           element={
-            <PermissionGuard permission={MENU.inventoryCatalog}>
-              <InventoryCatalogCreatePage />
-            </PermissionGuard>
+            <InventoryCatalogCreatePage />
           }
         />
         <Route
           path='/inventory/catalog/update/:id'
           element={
-            <PermissionGuard permission={MENU.inventoryCatalog}>
-              <InventoryCatalogUpdatePage />
-            </PermissionGuard>
+            <InventoryCatalogUpdatePage />
           }
         />
         <Route
           path='/inventory/catalog/:id'
           element={
-            <PermissionGuard permission={MENU.inventoryCatalog}>
-              <InventoryCatalogDetailPage />
-            </PermissionGuard>
+            <InventoryCatalogDetailPage />
           }
         />
 
@@ -388,14 +365,12 @@ export function AppRoutes() {
           }
         />
 
-        {/* Central Kitchen (Sales Order) — khusus superuser */}
+        {/* Central Kitchen (Sales Order) — permission-based */}
         <Route
           path='/central-kitchen'
           element={
             <PermissionGuard permission={MENU.salesOrder}>
-              <SuperuserGuard>
-                <SalesOrderListPage />
-              </SuperuserGuard>
+              <SalesOrderListPage />
             </PermissionGuard>
           }
         />
@@ -403,9 +378,7 @@ export function AppRoutes() {
           path='/central-kitchen/create'
           element={
             <PermissionGuard permission={MENU.salesOrder}>
-              <SuperuserGuard>
-                <SalesOrderCreatePage />
-              </SuperuserGuard>
+              <SalesOrderCreatePage />
             </PermissionGuard>
           }
         />
@@ -413,9 +386,7 @@ export function AppRoutes() {
           path='/central-kitchen/update/:id'
           element={
             <PermissionGuard permission={MENU.salesOrder}>
-              <SuperuserGuard>
-                <SalesOrderUpdatePage />
-              </SuperuserGuard>
+              <SalesOrderUpdatePage />
             </PermissionGuard>
           }
         />
@@ -423,9 +394,7 @@ export function AppRoutes() {
           path='/central-kitchen/:id'
           element={
             <PermissionGuard permission={MENU.salesOrder}>
-              <SuperuserGuard>
-                <SalesOrderDetailPage />
-              </SuperuserGuard>
+              <SalesOrderDetailPage />
             </PermissionGuard>
           }
         />
@@ -496,49 +465,37 @@ export function AppRoutes() {
         <Route
           path='/report/pos/outstanding'
           element={
-            <PermissionGuard permission={MENU.reportPosOutstanding}>
-              <PosOutstandingPage />
-            </PermissionGuard>
+            <PosOutstandingPage />
           }
         />
         <Route
           path='/report/pos/settlement'
           element={
-            <PermissionGuard permission={MENU.reportPosSettlement}>
-              <POSSettlementPage />
-            </PermissionGuard>
+            <POSSettlementPage />
           }
         />
         <Route
           path='/report/pos/settlement/daily'
           element={
-            <PermissionGuard permission={MENU.reportPosSettlement}>
-              <POSSettlementDailyPage />
-            </PermissionGuard>
+            <POSSettlementDailyPage />
           }
         />
         <Route
           path='/report/pos/cancelled-product-sales'
           element={
-            <PermissionGuard permission={MENU.reportPosTransactionCancelled}>
-              <POSCancelledProductSalesPage />
-            </PermissionGuard>
+            <POSCancelledProductSalesPage />
           }
         />
         <Route
           path='/report/pos/product-item'
           element={
-            <PermissionGuard permission={MENU.reportPosProductItem}>
-              <POSProductItemPage />
-            </PermissionGuard>
+            <POSProductItemPage />
           }
         />
         <Route
           path='/report/pos/product-sales'
           element={
-            <PermissionGuard permission={MENU.reportPosProductSales}>
-              <POSProductSalesPage />
-            </PermissionGuard>
+            <POSProductSalesPage />
           }
         />
 
@@ -546,50 +503,38 @@ export function AppRoutes() {
         <Route
           path='/report/mitra/settlement'
           element={
-            <PermissionGuard permission={MENU.reportMitraSettlement}>
-              <MitraSettlementPage />
-            </PermissionGuard>
+            <MitraSettlementPage />
           }
         />
         <Route
           path='/report/mitra/settlement/daily'
           element={
-            <PermissionGuard permission={MENU.reportMitraSettlement}>
-              <MitraSettlementDailyPage />
-            </PermissionGuard>
+            <MitraSettlementDailyPage />
           }
         />
         <Route
           path='/report/mitra/product-item'
           element={
-            <PermissionGuard permission={MENU.reportMitraProductItem}>
-              <MitraProductItemPage />
-            </PermissionGuard>
+            <MitraProductItemPage />
           }
         />
         <Route
           path='/report/mitra/product-sales'
           element={
-            <PermissionGuard permission={MENU.reportMitraProductSales}>
-              <MitraProductSalesPage />
-            </PermissionGuard>
+            <MitraProductSalesPage />
           }
         />
 
         <Route
           path='/report/mitra/outlet-saldo'
           element={
-            <PermissionGuard permission={MENU.reportMitraOutletSaldo}>
-              <MitraOutletSaldoPage />
-            </PermissionGuard>
+            <MitraOutletSaldoPage />
           }
         />
         <Route
           path='/report/mitra/outlet-maps'
           element={
-            <PermissionGuard permission={MENU.reportOutletMap}>
-              <OutletMapPage />
-            </PermissionGuard>
+            <OutletMapPage />
           }
         />
 
@@ -683,12 +628,7 @@ export function AppRoutes() {
         <Route
           path='/report/membership/saldo-log'
           element={
-            <PermissionGuard
-              permission={[
-                MENU.reportMembershipSaldoLog,
-                MENU.reportMembership,
-              ]}
-            >
+            <PermissionGuard permission={MENU.reportMembership}>
               <SaldoLogReportPage />
             </PermissionGuard>
           }
@@ -696,9 +636,7 @@ export function AppRoutes() {
         <Route
           path='/report/membership/point-log'
           element={
-            <PermissionGuard
-              permission={[MENU.reportMembershipPointLog, MENU.reportMembership]}
-            >
+            <PermissionGuard permission={MENU.reportMembership}>
               <PointLogReportPage />
             </PermissionGuard>
           }
@@ -706,7 +644,9 @@ export function AppRoutes() {
         <Route
           path='/report/membership/settlement'
           element={
-            <PermissionGuard permission={MENU.reportMembershipSettlement}>
+            <PermissionGuard
+              permission={[MENU.reportOutlet, MENU.reportMembership]}
+            >
               <MembershipSettlementPage />
             </PermissionGuard>
           }
@@ -714,7 +654,9 @@ export function AppRoutes() {
         <Route
           path='/report/membership/settlement/:id'
           element={
-            <PermissionGuard permission={MENU.reportMembershipSettlement}>
+            <PermissionGuard
+              permission={[MENU.reportOutlet, MENU.reportMembership]}
+            >
               <MembershipSettlementDetailPage />
             </PermissionGuard>
           }
@@ -779,7 +721,7 @@ export function AppRoutes() {
         <Route
           path='/customer'
           element={
-            <PermissionGuard permission={MENU.b2bOrder}>
+            <PermissionGuard permission={MENU.customer}>
               <CustomerListPage />
             </PermissionGuard>
           }
@@ -819,17 +761,21 @@ export function AppRoutes() {
         <Route
           path='/franchise'
           element={
-            <SuperuserGuard>
-              <FranchiseListPage />
-            </SuperuserGuard>
+            <PermissionGuard permission={MENU.franchise}>
+              <SuperuserGuard>
+                <FranchiseListPage />
+              </SuperuserGuard>
+            </PermissionGuard>
           }
         />
         <Route
           path='/franchise/:id'
           element={
-            <SuperuserGuard>
-              <FranchiseDetailPage />
-            </SuperuserGuard>
+            <PermissionGuard permission={MENU.franchise}>
+              <SuperuserGuard>
+                <FranchiseDetailPage />
+              </SuperuserGuard>
+            </PermissionGuard>
           }
         />
 

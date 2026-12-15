@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Button, Modal } from "@/components/ui";
 import { useBarcodeScanner } from "@/hooks";
 import { useDeliveryPlan } from "@/services/warehouse/hooks";
-import { useCan } from "@/utils/permission";
+import { useCanManage } from "@/utils/permission";
 import { MENU } from "@/utils/permissions";
 
 const DELIVERY_PLAN_PATH = "/warehouse/delivery-plan";
@@ -16,7 +16,7 @@ const DELIVERY_PLAN_PATH = "/warehouse/delivery-plan";
  */
 export function DeliveryPlanScanner() {
   const navigate = useNavigate();
-  const canScan = useCan(MENU.deliveryPlan);
+  const canScan = useCanManage(MENU.deliveryPlan);
   const { get } = useDeliveryPlan();
   const [notFoundCode, setNotFoundCode] = useState<string | null>(null);
   const busyRef = useRef(false);

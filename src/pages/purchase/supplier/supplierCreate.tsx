@@ -6,15 +6,15 @@ import { Save } from "lucide-react";
 import { useEnigmaUI } from "@/components";
 import { SupplierForm, type SupplierFormData } from "./components/supplierForm";
 import { useSupplier } from "@/services/supplier/hooks";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 export default function SupplierCreate() {
   const navigate = useNavigate();
   const { create, createResult } = useSupplier();
   const { isLoading: isCreating, isSuccess } = createResult;
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.supplier);
+  const canManage = useCanManage(MENU.supplier);
 
   useEffect(() => {
     if (isSuccess) {

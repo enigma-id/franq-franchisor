@@ -12,8 +12,8 @@ import { useUserGroup } from "@/services/usergroup/hooks";
 import { useEnigmaUI } from "@/components";
 import { UserGroupForm } from "./components/UserGroupForm";
 import { Save, ShieldCheck, Trash2 } from "lucide-react";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import type { UserGroupDetail } from "@/services/types";
 import { Modal } from "@/components/ui";
 
@@ -35,7 +35,7 @@ const UserGroupListPage: React.FC = () => {
     deactivate,
     deactivateResult,
   } = useUserGroup();
-  const canManage = useCan(ACTION.usergroup);
+  const canManage = useCanManage(MENU.usergroup);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerMode, setDrawerMode] = useState<DrawerMode>("create");

@@ -9,14 +9,14 @@ import type { OutletTopupDetail } from "@/services/types";
 import { useOutletTopup } from "@/services/outletTopup/hooks";
 import TableFilter from "./table/topup.filter";
 import { useEnigmaUI } from "@/components";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 type ActionType = "approve" | "reject";
 
 const OutletTopupListPage: React.FC = () => {
   useDocumentMeta("Topup | Sukabread Franchisee", "");
-  const canManage = useCan(ACTION.outletTopupRequest);
+  const canManage = useCanManage(MENU.outletTopup);
   const { showToast } = useEnigmaUI();
   const { approve, approveResult, reject, rejectResult } = useOutletTopup();
   const [selectedRow, setSelectedRow] = useState<OutletTopupDetail | null>(null);

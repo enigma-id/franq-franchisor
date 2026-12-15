@@ -7,14 +7,14 @@ import { useSupplier } from "@/services/supplier/hooks";
 import { Loading } from "@/components/ui";
 import { Button, useEnigmaUI } from "@/components";
 import { Save } from "lucide-react";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 const SupplierUpdatePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.supplier);
+  const canManage = useCanManage(MENU.supplier);
   const { show, showResult, update, updateResult } = useSupplier();
   const { isLoading: isUpdating, isSuccess } = updateResult;
 

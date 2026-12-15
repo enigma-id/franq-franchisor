@@ -18,8 +18,8 @@ import { useEnigmaUI } from "@/components";
 import DeliveryPlanPrint from "@/components/app/print/delivery-plan";
 import { useDeliveryPlan } from "@/services/warehouse/hooks";
 import type { DeliveryPlanDetail } from "@/services/types";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import { formatDate, formatDateTime, getStatusVariant } from "@/utils";
 import { usePrintWindow } from "@/utils/usePrintWindow";
 import { useAppSelector } from "@/hooks";
@@ -37,7 +37,7 @@ export default function DeliveryPlanDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.delivery);
+  const canManage = useCanManage(MENU.deliveryPlan);
   const { open: openPrint } = usePrintWindow({
     title: "Print Delivery Plan",
     autoClose: true,

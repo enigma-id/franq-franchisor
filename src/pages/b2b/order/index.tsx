@@ -12,16 +12,16 @@ import { useB2BOrder } from "@/services/b2b/hooks";
 import TableFilter from "./table/order.filter";
 import { useEnigmaUI } from "@/components";
 import { Plus } from "lucide-react";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 type ActionType = "ship" | "invoice" | "pay" | "delete" | "cancel";
 
 const B2BOrderListPage: React.FC = () => {
   useDocumentMeta("B2B Order | Sukabread Franchisee", "");
   const navigate = useNavigate();
-  const canManage = useCan(ACTION.b2b);
-  const canCancel = useCan(ACTION.b2bCancel);
+  const canManage = useCanManage(MENU.b2bOrder);
+  const canCancel = useCanManage(MENU.b2bOrder);
   const { showToast } = useEnigmaUI();
   const {
     remove,

@@ -17,13 +17,13 @@ import type { TableConfig } from "@/services/table/const";
 import { usePurchaseOrder } from "@/services/purchase/hooks";
 import { useEnigmaUI } from "@/components";
 import type { PurchaseOrderDetail } from "@/services/types";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 const PurchaseOrderListPage: React.FC = () => {
   const navigate = useNavigate();
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCan(ACTION.purchaseOrder);
+  const canManage = useCanManage(MENU.purchaseOrder);
   const {
     remove: removeItem,
     removeResult: removeItemResult,

@@ -5,7 +5,7 @@ import { signout } from "@/services/auth/slice";
 import { MENU, type MenuSlug } from "@/utils/permissions";
 import {
   useUserPermissions,
-  hasPermission,
+  hasPageAccess,
   useIsMitraAccess,
   useFranchisorType,
 } from "@/utils/permission";
@@ -86,7 +86,6 @@ const menuSections: MenuSection[] = [
         label: "Dashboard",
         path: "/dashboard",
         icon: <LayoutDashboard size={18} />,
-        permission: MENU.dashboard,
       },
       {
         label: "Warehouse",
@@ -114,7 +113,6 @@ const menuSections: MenuSection[] = [
         path: "/central-kitchen",
         icon: <ShoppingCart size={18} />,
         permission: MENU.salesOrder,
-        superAdminOnly: true,
       },
     ],
   },
@@ -125,15 +123,13 @@ const menuSections: MenuSection[] = [
         label: "Customer",
         path: "/customer",
         icon: <Contact size={18} />,
-        permission: MENU.b2bOrder,
-        superAdminOnly: true,
+        permission: MENU.customer,
       },
       {
         label: "B2B Order",
         path: "/b2b/order",
         icon: <ShoppingBag size={18} />,
         permission: MENU.b2bOrder,
-        superAdminOnly: true,
       },
     ],
   },
@@ -164,13 +160,11 @@ const menuSections: MenuSection[] = [
   //       label: "Item",
   //       path: "/inventory/item",
   //       icon: <Package size={18} />,
-  //       permission: MENU.inventoryItem,
   //     },
   //     {
   //       label: "Catalog",
   //       path: "/inventory/catalog",
   //       icon: <Grid size={18} />,
-  //       permission: MENU.inventoryCatalog,
   //     },
   //   ],
   // },
@@ -255,6 +249,7 @@ const menuSections: MenuSection[] = [
         label: "Franchise",
         path: "/franchise",
         icon: <Building2 size={18} />,
+        permission: MENU.franchise,
         superAdminOnly: true,
       },
       {
@@ -350,7 +345,7 @@ function isItemAllowed(
   isOutletBrand: boolean,
 ) {
   // Item khusus super admin hanya utk superuser.
-  if (item.superAdminOnly) return isSuperAdmin;
+  if (item.superAdminOnly && !isSuperAdmin) return false;
   // Item yang disembunyikan utk superuser (mis. kelola outlet global).
   if (item.superuserHidden && isSuperAdmin) return false;
   // Item yang disembunyikan utk brand mitra (mis. report Outlet/Member).
@@ -358,10 +353,11 @@ function isItemAllowed(
   // Item yang disembunyikan utk brand outlet (mis. report Mitra).
   if (item.outletHidden && isOutletBrand) return false;
   // Item khusus mitra hanya utk user mitra / superuser.
-  if (item.mitraOnly) return isMitraAccess;
+  if (item.mitraOnly && !isMitraAccess) return false;
+  // Permission tetap dicek walaupun user superuser.
   return (
     item.permission === undefined ||
-    hasPermission(userPermissions, item.permission)
+    hasPageAccess(userPermissions, item.permission)
   );
 }
 

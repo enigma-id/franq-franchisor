@@ -15,8 +15,8 @@ import { useEnigmaUI } from "@/components";
 import { UserForm } from "./components/UserForm";
 import { UserPermissionForm } from "./components/UserPermissionForm";
 import { Save, UserPlus, ShieldCheck } from "lucide-react";
-import { useCan } from "@/utils/permission";
-import { ACTION } from "@/utils/permissions";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 type DrawerMode = "create" | "edit" | "permission";
 
@@ -36,7 +36,7 @@ const UserListPage: React.FC = () => {
     updatePermissions,
     updatePermissionsResult,
   } = useUser();
-  const canManage = useCan(ACTION.user);
+  const canManage = useCanManage(MENU.user);
   const currentUserId = useAppSelector((s) => s.auth.session?.user?.id);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
