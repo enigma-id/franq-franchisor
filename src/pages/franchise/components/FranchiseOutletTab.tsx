@@ -331,10 +331,12 @@ const FranchiseOutletTab: React.FC<FranchiseOutletTabProps> = ({
               Daftar Outlet {franchiseName ? `(${franchiseName})` : ""}
             </h2>
           </div>
-          <Button variant='primary' size='sm' onClick={openCreateOutlet}>
-            <Plus className='w-4 h-4 mr-1.5' />
-            Tambah Outlet
-          </Button>
+          {canManage && (
+            <Button variant='primary' size='sm' onClick={openCreateOutlet}>
+              <Plus className='w-4 h-4 mr-1.5' />
+              Tambah Outlet
+            </Button>
+          )}
         </div>
         <div className='flex-1 flex flex-col min-h-0'>
           <Table.Tools />

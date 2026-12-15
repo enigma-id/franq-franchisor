@@ -112,7 +112,10 @@ const createTableConfig = ({
       title: "",
       width: 50,
       sortable: false,
-      component: (row: PaymentMethodDetail) => (
+      component: (row: PaymentMethodDetail) => {
+        if (!canManage) return null;
+
+        return (
         <Dropdown
           trigger={
             <button className='p-2 rounded-lg hover:bg-slate-100 transition-colors'>
@@ -180,7 +183,8 @@ const createTableConfig = ({
             </>
           )}
         </Dropdown>
-      ),
+        );
+      },
     },
   },
 });
