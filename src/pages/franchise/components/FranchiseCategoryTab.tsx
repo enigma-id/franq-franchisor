@@ -7,6 +7,8 @@ import { usePOSCategory } from "@/services/pos/hooks";
 import type { POSCategoryDetail } from "@/services/types";
 import { Button, Checkbox, Input, Loading, Modal, useEnigmaUI } from "@/components";
 import { Layers, Plus } from "lucide-react";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 interface FranchiseCategoryTabProps {
   /** Brand (franchisor_id) yang kelola kategorinya. */
@@ -22,6 +24,7 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
   franchisorId,
   franchiseName,
 }) => {
+  const canManage = useCanManage(MENU.franchise);
   const { openModal, closeModal, showToast } = useEnigmaUI();
   const {
     create,
@@ -141,10 +144,10 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
         onRemove: (v) => openDelete(v),
         onToggleActive: (v) => handleToggleActive(v),
         filter: { franchisor_id: franchisorId },
-        canManage: true,
+        canManage,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [franchisorId],
+    [franchisorId, canManage],
   );
 
   const Table = useTable(
@@ -228,10 +231,12 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
               Kategori POS {franchiseName ? `(${franchiseName})` : ""}
             </h2>
           </div>
-          <Button variant="primary" size="sm" onClick={openCreate}>
-            <Plus className="w-4 h-4 mr-1.5" />
-            Tambah Kategori
-          </Button>
+          {canManage && (
+            <Button variant="primary" size="sm" onClick={openCreate}>
+              <Plus className="w-4 h-4 mr-1.5" />
+              Tambah Kategori
+            </Button>
+          )}
         </div>
         <div className='flex-1 flex flex-col min-h-0'>
           <Table.Tools />

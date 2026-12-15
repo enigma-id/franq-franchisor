@@ -9,14 +9,12 @@ import { useProduct } from "@/services/product/hooks";
 import type { POSMenuDetail } from "@/services/types";
 import { Button, Modal, useEnigmaUI } from "@/components";
 import { Plus } from "lucide-react";
-import { useCanManage } from "@/utils/permission";
-import { MENU } from "@/utils/permissions";
 
 const POSMenuListPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCanManage(MENU.posMenu);
+  const canManage = true;
   const {
     remove,
     removeResult,

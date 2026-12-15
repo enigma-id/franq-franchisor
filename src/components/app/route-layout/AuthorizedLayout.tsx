@@ -8,6 +8,7 @@ import {
   hasPageAccess,
   useIsMitraAccess,
   useFranchisorType,
+  useHasFranchisor,
 } from "@/utils/permission";
 import {
   LayoutDashboard,
@@ -43,6 +44,10 @@ interface MenuChild {
   icon?: React.ReactNode;
   /** Slug permission (MENU.*) — child disembunyikan jika user tak punya. */
   permission?: MenuSlug;
+  /** Sembunyikan kalau user punya franchisor_id (halaman global/HO). */
+  franchisorHidden?: boolean;
+  /** Hanya tampil kalau user punya franchisor_id (halaman brand). */
+  franchisorOnly?: boolean;
   /** Hanya tampil utk superuser (flag is_superuser). */
   superAdminOnly?: boolean;
   /** Sembunyikan utk superuser (mis. menu yg hanya utk non-superuser). */
@@ -59,6 +64,10 @@ interface MenuItem {
   icon: React.ReactNode;
   badge?: string;
   permission?: MenuSlug;
+  /** Sembunyikan kalau user punya franchisor_id (halaman global/HO). */
+  franchisorHidden?: boolean;
+  /** Hanya tampil kalau user punya franchisor_id (halaman brand). */
+  franchisorOnly?: boolean;
   /** Hanya tampil utk super admin (user tanpa usergroup). */
   superAdminOnly?: boolean;
   /** Sembunyikan utk superuser (mis. menu yg hanya utk non-superuser). */
@@ -176,14 +185,14 @@ const menuSections: MenuSection[] = [
         path: "/purchase/supplier",
         icon: <Users size={18} />,
         permission: MENU.supplier,
-        superAdminOnly: true,
+        franchisorHidden: true,
       },
       {
         label: "Purchase Order",
         path: "/purchase/order",
         icon: <Receipt size={18} />,
         permission: MENU.purchaseOrder,
-        superAdminOnly: true,
+        franchisorHidden: true,
       },
     ],
   },
@@ -250,14 +259,14 @@ const menuSections: MenuSection[] = [
         path: "/franchise",
         icon: <Building2 size={18} />,
         permission: MENU.franchise,
-        superAdminOnly: true,
+        franchisorHidden: true,
       },
       {
         label: "Schema Bonus Topup",
         path: "/setting/member/topup-bonus",
         icon: <Gift size={18} />,
         permission: MENU.topupBonus,
-        superAdminOnly: true,
+        franchisorHidden: true,
       },
       {
         label: "User Management",
@@ -275,8 +284,8 @@ const menuSections: MenuSection[] = [
         label: "Outlet List",
         path: "/setting/outlet",
         icon: <Store size={18} />,
-        permission: MENU.outlet,
         superuserHidden: true,
+        franchisorOnly: true,
       },
       {
         label: "POS",
@@ -285,14 +294,14 @@ const menuSections: MenuSection[] = [
           {
             label: "Category",
             path: "/setting/pos/category",
-            permission: MENU.posCategory,
             superuserHidden: true,
+            franchisorOnly: true,
           },
           {
             label: "Menu",
             path: "/setting/pos/menu",
-            permission: MENU.posMenu,
             superuserHidden: true,
+            franchisorOnly: true,
           },
         ],
       },
@@ -301,7 +310,7 @@ const menuSections: MenuSection[] = [
         path: "/setting/pos/payment",
         icon: <CreditCard size={18} />,
         permission: MENU.posPayment,
-        superAdminOnly: true,
+        franchisorHidden: true,
       },
     ],
   },
@@ -338,11 +347,14 @@ function isItemAllowed(
     | "mitraOnly"
     | "mitraHidden"
     | "outletHidden"
+    | "franchisorHidden"
+    | "franchisorOnly"
   >,
   isSuperAdmin: boolean,
   isMitraAccess: boolean,
   isMitraBrand: boolean,
   isOutletBrand: boolean,
+  hasFranchisor: boolean,
 ) {
   // Item khusus super admin hanya utk superuser.
   if (item.superAdminOnly && !isSuperAdmin) return false;
@@ -354,6 +366,10 @@ function isItemAllowed(
   if (item.outletHidden && isOutletBrand) return false;
   // Item khusus mitra hanya utk user mitra / superuser.
   if (item.mitraOnly && !isMitraAccess) return false;
+  // Menu global (HO) tidak tampil untuk user yang punya franchisor_id.
+  if (item.franchisorHidden && hasFranchisor) return false;
+  // Menu brand hanya tampil untuk user yang punya franchisor_id.
+  if (item.franchisorOnly && !hasFranchisor) return false;
   // Permission tetap dicek walaupun user superuser.
   return (
     item.permission === undefined ||
@@ -369,6 +385,7 @@ function isParentAllowed(
   isMitraAccess: boolean,
   isMitraBrand: boolean,
   isOutletBrand: boolean,
+  hasFranchisor: boolean,
 ) {
   // Parent sendiri bisa di-hide (mis. grup report Outlet/Member utk brand mitra).
   if (
@@ -379,6 +396,7 @@ function isParentAllowed(
       isMitraAccess,
       isMitraBrand,
       isOutletBrand,
+      hasFranchisor,
     )
   ) {
     return false;
@@ -395,6 +413,7 @@ function isParentAllowed(
         isMitraAccess,
         isMitraBrand,
         isOutletBrand,
+        hasFranchisor,
       ) &&
       (c.permission !== undefined ||
         isItemAllowed(
@@ -404,6 +423,7 @@ function isParentAllowed(
           isMitraAccess,
           isMitraBrand,
           isOutletBrand,
+          hasFranchisor,
         )),
   );
 }
@@ -491,6 +511,7 @@ function ParentItem({
   isMitraAccess,
   isMitraBrand,
   isOutletBrand,
+  hasFranchisor,
 }: {
   item: MenuItem;
   onNavigate: () => void;
@@ -499,6 +520,7 @@ function ParentItem({
   isMitraAccess: boolean;
   isMitraBrand: boolean;
   isOutletBrand: boolean;
+  hasFranchisor: boolean;
 }) {
   const location = useLocation();
   const [expanded, setExpanded] = useState(false);
@@ -511,6 +533,7 @@ function ParentItem({
         isMitraAccess,
         isMitraBrand,
         isOutletBrand,
+        hasFranchisor,
       ) &&
       (c.permission !== undefined ||
         isItemAllowed(
@@ -520,6 +543,7 @@ function ParentItem({
           isMitraAccess,
           isMitraBrand,
           isOutletBrand,
+          hasFranchisor,
         )),
   );
   const isChildActive =
@@ -621,6 +645,7 @@ export function AuthorizedLayout() {
   const isMitraBrand = franchisorType === "mitra";
   // Brand outlet asli (dipakai gate `outletHidden`).
   const isOutletBrand = franchisorType === "outlet";
+  const hasFranchisor = useHasFranchisor();
 
   // Filter menu berdasarkan permission — super admin (tanpa permission) lihat semua.
   const visibleSections = useMemo(() => {
@@ -635,6 +660,7 @@ export function AuthorizedLayout() {
                 isMitraAccess,
                 isMitraBrand,
                 isOutletBrand,
+                hasFranchisor,
               )
             : isItemAllowed(
                 userPermissions,
@@ -643,6 +669,7 @@ export function AuthorizedLayout() {
                 isMitraAccess,
                 isMitraBrand,
                 isOutletBrand,
+                hasFranchisor,
               ),
         );
         return items.length > 0 ? { ...section, items } : null;
@@ -654,6 +681,7 @@ export function AuthorizedLayout() {
     isMitraAccess,
     isMitraBrand,
     isOutletBrand,
+    hasFranchisor,
   ]);
 
   return (
@@ -731,6 +759,7 @@ export function AuthorizedLayout() {
                       isMitraAccess={isMitraAccess}
                       isMitraBrand={isMitraBrand}
                       isOutletBrand={isOutletBrand}
+                      hasFranchisor={hasFranchisor}
                     />
                   ) : (
                     <NavItem

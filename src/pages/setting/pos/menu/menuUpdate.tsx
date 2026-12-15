@@ -7,8 +7,6 @@ import { useProduct } from "@/services/product/hooks";
 import { Loading } from "@/components/ui";
 import { Button, useEnigmaUI } from "@/components";
 import { Save } from "lucide-react";
-import { useCanManage } from "@/utils/permission";
-import { MENU } from "@/utils/permissions";
 
 const POSMenuUpdatePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -17,7 +15,7 @@ const POSMenuUpdatePage: React.FC = () => {
   const { showToast } = useEnigmaUI();
   const { show, showResult, update, updateResult } = useProduct();
   const { isLoading: isUpdating, isSuccess } = updateResult;
-  const canManage = useCanManage(MENU.posMenu);
+  const canManage = true;
 
   // Scope brand saat diedit dari tab Franchise detail.
   const franchisorId = searchParams.get("franchisor_id") ?? undefined;

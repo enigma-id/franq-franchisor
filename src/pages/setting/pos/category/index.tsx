@@ -12,15 +12,13 @@ import type { TableConfig } from "@/services/table/const";
 import { useAppSelector } from "@/hooks";
 import { Checkbox, Input, Loading, Modal, useEnigmaUI } from "@/components";
 import { usePOSCategory } from "@/services/pos/hooks";
-import { useCanManage } from "@/utils/permission";
-import { MENU } from "@/utils/permissions";
 
 const POSCategoryListPage: React.FC = () => {
   const FormState = useAppSelector((s) => s.form);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { openModal, closeModal, showToast } = useEnigmaUI();
-  const canManage = useCanManage(MENU.posCategory);
+  const canManage = true;
 
   // Mode scoped per brand: dipanggil dari tab Franchise (?franchisor_id=&back=).
   // Tanpa param → perilaku lama (scope session user).

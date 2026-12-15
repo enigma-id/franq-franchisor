@@ -6,8 +6,6 @@ import { useProduct } from "@/services/product/hooks";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Loading, useEnigmaUI } from "@/components";
 import { Save } from "lucide-react";
-import { useCanManage } from "@/utils/permission";
-import { MENU } from "@/utils/permissions";
 
 const POSMenuCreatePage: React.FC = () => {
   const navigate = useNavigate();
@@ -15,7 +13,7 @@ const POSMenuCreatePage: React.FC = () => {
   const { create, createResult } = useProduct();
   const { isLoading: isCreating, isSuccess } = createResult;
   const { showToast } = useEnigmaUI();
-  const canManage = useCanManage(MENU.posMenu);
+  const canManage = true;
 
   // Scope brand: diisi saat create dari tab Franchise detail.
   const franchisorId = searchParams.get("franchisor_id") ?? undefined;

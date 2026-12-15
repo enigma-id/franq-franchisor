@@ -7,6 +7,8 @@ import { useProduct } from "@/services/product/hooks";
 import type { POSMenuDetail } from "@/services/types";
 import { Button, Modal, useEnigmaUI } from "@/components";
 import { UtensilsCrossed, Plus } from "lucide-react";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 
 interface FranchiseMenuTabProps {
   /** Brand (franchisor_id) yang kelola menu-nya. */
@@ -24,6 +26,7 @@ export const FranchiseMenuTab: React.FC<FranchiseMenuTabProps> = ({
   franchiseName,
 }) => {
   const navigate = useNavigate();
+  const canManage = useCanManage(MENU.franchise);
   const { openModal, closeModal, showToast } = useEnigmaUI();
   const {
     remove,
@@ -96,10 +99,10 @@ export const FranchiseMenuTab: React.FC<FranchiseMenuTabProps> = ({
         onRemove: (v) => openDelete(v),
         onToggleActive: (v) => handleToggleActive(v),
         filter: { franchisor_id: franchisorId },
-        canManage: true,
+        canManage,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [navigate, ctxQuery, franchisorId],
+    [navigate, ctxQuery, franchisorId, canManage],
   );
 
   const Table = useTable(
@@ -156,16 +159,18 @@ export const FranchiseMenuTab: React.FC<FranchiseMenuTabProps> = ({
             Menu POS {franchiseName ? `(${franchiseName})` : ""}
           </h2>
         </div>
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={() =>
-            navigate(`/setting/pos/menu/create${ctxQuery}`)
-          }
-        >
-          <Plus className="w-4 h-4 mr-1.5" />
-          Tambah Menu
-        </Button>
+        {canManage && (
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() =>
+              navigate(`/setting/pos/menu/create${ctxQuery}`)
+            }
+          >
+            <Plus className="w-4 h-4 mr-1.5" />
+            Tambah Menu
+          </Button>
+        )}
       </div>
       <div className='flex-1 flex flex-col min-h-0'>
         <Table.Tools />

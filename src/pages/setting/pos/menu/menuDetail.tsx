@@ -6,13 +6,11 @@ import { useProduct } from "@/services/product/hooks";
 import { Button, Badge } from "@/components/ui";
 import { formatCurrency, formatDateTime } from "@/utils";
 import type { ProductDetail, POSMenuDetail } from "@/services/types";
-import { useCanManage } from "@/utils/permission";
-import { MENU } from "@/utils/permissions";
 
 const POSMenuDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const canManage = useCanManage(MENU.posMenu);
+  const canManage = true;
   const { show, showResult } = useProduct();
   const { data, isLoading } = showResult;
 

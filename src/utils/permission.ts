@@ -110,6 +110,14 @@ export const useFranchisorType = (): "outlet" | "mitra" | undefined => {
 };
 
 /**
+ * Hook: apakah user memiliki franchisor_id (brand-scoped user).
+ * Dipakai untuk menyembunyikan halaman global (mis. Franchise, Supplier, dll).
+ */
+export const useHasFranchisor = (): boolean => {
+  return useAppSelector((s) => !!s.auth.session?.user?.franchisor_id);
+};
+
+/**
  * Hook: akses halaman khusus Mitra (Withdrawal/Topup).
  * Tampil utk superuser ATAU user dgn franchisor.type === "mitra".
  */
@@ -189,9 +197,6 @@ export const ROUTE_BY_PERMISSION: Array<{ slug: MenuSlug; path: string }> = [
   { slug: MENU.reportInventoryMaterialSales, path: "/report/inventory/material-sales" },
   { slug: MENU.reportWarehouseStock, path: "/report/inventory/warehouse-stock" },
   { slug: MENU.reportMembership, path: "/report/membership" },
-  { slug: MENU.outlet, path: "/setting/outlet" },
-  { slug: MENU.posCategory, path: "/setting/pos/category" },
-  { slug: MENU.posMenu, path: "/setting/pos/menu" },
   { slug: MENU.posPayment, path: "/setting/pos/payment" },
   { slug: MENU.topupBonus, path: "/setting/member/topup-bonus" },
   { slug: MENU.user, path: "/user" },

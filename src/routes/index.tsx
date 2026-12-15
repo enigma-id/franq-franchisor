@@ -5,9 +5,9 @@ import { UnauthorizedLayout } from "@/components/app/route-layout/UnauthorizedLa
 import { AuthorizedLayout } from "@/components/app/route-layout/AuthorizedLayout";
 import {
   PermissionGuard,
-  SuperuserGuard,
   MitraAccessGuard,
   NonSuperuserGuard,
+  NoFranchisorGuard,
 } from "@/components/app";
 import { MENU } from "@/utils/permissions";
 import { useAppSelector, useAppMetadata } from "@/hooks";
@@ -176,11 +176,9 @@ export function AppRoutes() {
         <Route
           path='/setting/outlet'
           element={
-            <PermissionGuard permission={MENU.outlet}>
-              <NonSuperuserGuard>
-                <OutletListPage />
-              </NonSuperuserGuard>
-            </PermissionGuard>
+            <NonSuperuserGuard>
+              <OutletListPage />
+            </NonSuperuserGuard>
           }
         />
 
@@ -188,9 +186,9 @@ export function AppRoutes() {
         <Route
           path='/setting/pos/category'
           element={
-            <PermissionGuard permission={MENU.posCategory}>
+            <NonSuperuserGuard>
               <POSCategoryListPage />
-            </PermissionGuard>
+            </NonSuperuserGuard>
           }
         />
 
@@ -198,33 +196,33 @@ export function AppRoutes() {
         <Route
           path='/setting/pos/menu'
           element={
-            <PermissionGuard permission={MENU.posMenu}>
+            <NonSuperuserGuard>
               <POSMenuListPage />
-            </PermissionGuard>
+            </NonSuperuserGuard>
           }
         />
         <Route
           path='/setting/pos/menu/create'
           element={
-            <PermissionGuard permission={MENU.posMenu}>
+            <NonSuperuserGuard>
               <POSMenuCreatePage />
-            </PermissionGuard>
+            </NonSuperuserGuard>
           }
         />
         <Route
           path='/setting/pos/menu/update/:id'
           element={
-            <PermissionGuard permission={MENU.posMenu}>
+            <NonSuperuserGuard>
               <POSMenuUpdatePage />
-            </PermissionGuard>
+            </NonSuperuserGuard>
           }
         />
         <Route
           path='/setting/pos/menu/:id'
           element={
-            <PermissionGuard permission={MENU.posMenu}>
+            <NonSuperuserGuard>
               <POSMenuDetailPage />
-            </PermissionGuard>
+            </NonSuperuserGuard>
           }
         />
 
@@ -233,9 +231,9 @@ export function AppRoutes() {
           path='/setting/pos/payment'
           element={
             <PermissionGuard permission={MENU.posPayment}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <PaymentMethodListPage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -296,9 +294,9 @@ export function AppRoutes() {
           path='/purchase/supplier'
           element={
             <PermissionGuard permission={MENU.supplier}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <SupplierListPage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -306,9 +304,9 @@ export function AppRoutes() {
           path='/purchase/supplier/create'
           element={
             <PermissionGuard permission={MENU.supplier}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <SupplierCreatePage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -316,9 +314,9 @@ export function AppRoutes() {
           path='/purchase/supplier/update/:id'
           element={
             <PermissionGuard permission={MENU.supplier}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <SupplierUpdatePage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -328,9 +326,9 @@ export function AppRoutes() {
           path='/purchase/order'
           element={
             <PermissionGuard permission={MENU.purchaseOrder}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <PurchaseOrderListPage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -338,9 +336,9 @@ export function AppRoutes() {
           path='/purchase/order/create'
           element={
             <PermissionGuard permission={MENU.purchaseOrder}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <PurchaseOrderCreatePage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -348,9 +346,9 @@ export function AppRoutes() {
           path='/purchase/order/:id'
           element={
             <PermissionGuard permission={MENU.purchaseOrder}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <PurchaseOrderDetailPage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -358,9 +356,9 @@ export function AppRoutes() {
           path='/purchase/order/update/:id'
           element={
             <PermissionGuard permission={MENU.purchaseOrder}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <PurchaseOrderUpdatePage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -762,9 +760,9 @@ export function AppRoutes() {
           path='/franchise'
           element={
             <PermissionGuard permission={MENU.franchise}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <FranchiseListPage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -772,9 +770,9 @@ export function AppRoutes() {
           path='/franchise/:id'
           element={
             <PermissionGuard permission={MENU.franchise}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <FranchiseDetailPage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />
@@ -784,9 +782,9 @@ export function AppRoutes() {
           path='/setting/member/topup-bonus'
           element={
             <PermissionGuard permission={MENU.topupBonus}>
-              <SuperuserGuard>
+              <NoFranchisorGuard>
                 <TopupBonusPage />
-              </SuperuserGuard>
+              </NoFranchisorGuard>
             </PermissionGuard>
           }
         />

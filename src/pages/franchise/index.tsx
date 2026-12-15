@@ -13,7 +13,7 @@ import { useEnigmaUI } from "@/components";
 import { FranchiseForm } from "./components/FranchiseForm";
 import { FranchiseOwnerForm } from "./components/FranchiseOwnerForm";
 import { Building2, Save, UserPlus, UserRound } from "lucide-react";
-import { useIsSuperuser, useCanManage } from "@/utils/permission";
+import { useCanManage } from "@/utils/permission";
 import { MENU } from "@/utils/permissions";
 import type {
   FranchisorCreateRequest,
@@ -25,7 +25,6 @@ type DrawerMode = "create" | "edit";
 
 const FranchiseListPage: React.FC = () => {
   const navigate = useNavigate();
-  const isSuperuser = useIsSuperuser();
   const canManage = useCanManage(MENU.franchise);
   const canManageUser = useCanManage(MENU.franchise);
   const { showToast } = useEnigmaUI();
@@ -60,13 +59,6 @@ const FranchiseListPage: React.FC = () => {
   const [userEditData, setUserEditData] = useState<any | null>(null);
   const [userLoading, setUserLoading] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
-
-  // Bukan superuser → redirect (guard tambahan di halaman).
-  useEffect(() => {
-    if (!isSuperuser) {
-      navigate("/dashboard", { replace: true });
-    }
-  }, [isSuperuser, navigate]);
 
   const openCreate = useCallback(() => {
     setDrawerMode("create");
@@ -259,16 +251,6 @@ const FranchiseListPage: React.FC = () => {
     }
   }, [deactivateResult, showToast, Table]);
 
-  if (!isSuperuser) {
-    return (
-      <Page className='h-full flex flex-col min-h-0 bg-slate-50'>
-        <Page.Body className='flex items-center justify-center'>
-          <p className='text-slate-400'>Tidak ada akses.</p>
-        </Page.Body>
-      </Page>
-    );
-  }
-
   return (
     <Page className='h-full flex flex-col min-h-0 bg-slate-50'>
       <Page.Header
@@ -277,10 +259,12 @@ const FranchiseListPage: React.FC = () => {
         subtitle='Kelola brand / franchisor (outlet & mitra).'
         backTo={() => navigate(-1)}
         action={
-          <Button variant='primary' onClick={openCreate}>
-            <UserPlus className='w-4 h-4 mr-2' />
-            Tambah Franchise
-          </Button>
+          canManage ? (
+            <Button variant='primary' onClick={openCreate}>
+              <UserPlus className='w-4 h-4 mr-2' />
+              Tambah Franchise
+            </Button>
+          ) : undefined
         }
       />
       <Page.Body className='flex-1 flex flex-col min-h-0'>

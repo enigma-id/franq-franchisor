@@ -37,9 +37,6 @@ export const MENU = {
     "frontend.report.material-sales.material-sales.read",
   reportWarehouseStock: "frontend.report.warehouse-stock.warehouse-stock.read",
   // Settings
-  outlet: "frontend.settings.outlet.outlet.read",
-  posCategory: "frontend.settings.pos-category.pos-category.read",
-  posMenu: "frontend.settings.pos-menu.pos-menu.read",
   posPayment: "frontend.settings.pos-payment.pos-payment.read",
   topupBonus: "frontend.settings.topup-bonus.topup-bonus.read",
   user: "frontend.settings.user.user.read",

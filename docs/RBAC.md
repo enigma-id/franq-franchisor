@@ -16,7 +16,7 @@
 
 Aturan:
 
-- **Submenu read-only** (tanpa aksi, mis. report) **hanya punya `read`** — tidak ada `manage`. Dashboard, halaman Master Data (Item & Catalog), dan halaman report yang tidak punya menu sidebar **tidak perlu permission**.
+- **Submenu read-only** (tanpa aksi, mis. report) **hanya punya `read`** — tidak ada `manage`. Dashboard, halaman Master Data (Item & Catalog), halaman Outlet List/POS Category/POS Menu (khusus non-superuser), dan halaman report yang tidak punya menu sidebar **tidak perlu permission**.
 - **`manage` mencakup akses page**: user dengan `manage` dianggap boleh membuka page (cek akses page = `read` ATAU `manage`). Di form assignment, centang `manage` otomatis mencentang `read`.
 - **Super admin**: user tanpa usergroup / tanpa `permissions` → akses semua.
 - **Wildcard**: permission `frontend.*` (application `frontend`) memberi akses ke semua permission ber-prefix `frontend.` (semua menu & aksi frontend).
@@ -63,9 +63,6 @@ Format slug: `frontend.<menu>.<submenu>.<submenu>.<read|manage>`.
 | settings | topup-bonus | read + manage | `/setting/member/topup-bonus` |
 | settings | user | read + manage | `/user` |
 | settings | usergroup | read + manage | `/usergroup` |
-| settings | outlet | read + manage | `/setting/outlet` |
-| settings | pos-category | read + manage | `/setting/pos/category` |
-| settings | pos-menu | read + manage | `/setting/pos/menu*` |
 | settings | pos-payment | read + manage | `/setting/pos/payment` |
 | report | outlet | read | `/report/outlet*` |
 | report | b2b-settlement | read | `/report/b2b/settlement*` |

@@ -5,7 +5,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Page } from "@/components/app/layout";
 import { Badge, Button, Drawer, Loading, Modal } from "@/components/ui";
 import { useFranchisorList } from "@/services/franchisor/hooks";
-import { useIsSuperuser } from "@/utils/permission";
+import { useCanManage } from "@/utils/permission";
+import { MENU } from "@/utils/permissions";
 import { getTypeVariant } from "@/utils";
 import { Building2, Edit, Save, Store, Trash2 } from "lucide-react";
 import type {
@@ -29,7 +30,7 @@ type FranchiseTabKey = (typeof FRANCHISE_TABS)[number]["key"];
 const FranchiseDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const isSuperuser = useIsSuperuser();
+  const canManage = useCanManage(MENU.franchise);
   const { showToast } = useEnigmaUI();
   const {
     show: showFranchise,
@@ -48,13 +49,10 @@ const FranchiseDetailPage: React.FC = () => {
   const [deleteOpen, setDeleteOpen] = useState(false);
 
   useEffect(() => {
-    if (!isSuperuser) {
-      navigate("/dashboard", { replace: true });
-    }
     if (id) {
       showFranchise({ id });
     }
-  }, [isSuperuser, id, showFranchise, navigate]);
+  }, [id, showFranchise]);
 
   const franchise = franchiseResult?.data?.data as FranchisorRow | undefined;
   const isLoading = franchiseResult?.isLoading || franchiseResult?.isFetching;
@@ -96,16 +94,6 @@ const FranchiseDetailPage: React.FC = () => {
     }
   }, [removeResult?.isSuccess]);
 
-  if (!isSuperuser) {
-    return (
-      <Page className="h-full flex flex-col min-h-0 bg-slate-50">
-        <Page.Body className="flex items-center justify-center">
-          <p className="text-slate-400">Tidak ada akses.</p>
-        </Page.Body>
-      </Page>
-    );
-  }
-
   return (
     <Page className="h-full flex flex-col min-h-0 bg-slate-50">
       <Page.Header
@@ -118,24 +106,26 @@ const FranchiseDetailPage: React.FC = () => {
         subtitle="Informasi brand beserta outlet, menu, dan kategori POS."
         backTo={() => navigate("/franchise")}
         action={
-          <div className='flex gap-2'>
-            <Button
-              variant='info'
-              onClick={() => setEditDrawerOpen(true)}
-              disabled={!franchise}
-              title='Edit'
-            >
-              <Edit className='w-4 h-4' />
-            </Button>
-            <Button
-              variant='error'
-              onClick={() => setDeleteOpen(true)}
-              disabled={!franchise}
-              title='Hapus'
-            >
-              <Trash2 className='w-4 h-4' />
-            </Button>
-          </div>
+          canManage ? (
+            <div className='flex gap-2'>
+              <Button
+                variant='info'
+                onClick={() => setEditDrawerOpen(true)}
+                disabled={!franchise}
+                title='Edit'
+              >
+                <Edit className='w-4 h-4' />
+              </Button>
+              <Button
+                variant='error'
+                onClick={() => setDeleteOpen(true)}
+                disabled={!franchise}
+                title='Hapus'
+              >
+                <Trash2 className='w-4 h-4' />
+              </Button>
+            </div>
+          ) : undefined
         }
       />
       <Page.Body className="flex-1 overflow-auto p-6 space-y-6">
