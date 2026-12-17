@@ -42,6 +42,7 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<POSCategoryDetail | null>(null);
   const [name, setName] = useState("");
+  const [printerIP, setPrinterIP] = useState("");
   const [pointPercentage, setPointPercentage] = useState<string | number>("");
   const [isNonBagiHasil, setIsNonBagiHasil] = useState(false);
   const submitting = Boolean(createResult?.isLoading || updateResult?.isLoading);
@@ -49,6 +50,7 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
   const openCreate = () => {
     setEditing(null);
     setName("");
+    setPrinterIP("");
     setPointPercentage("");
     setIsNonBagiHasil(false);
     setModalOpen(true);
@@ -57,6 +59,7 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
   const openEdit = (v: POSCategoryDetail) => {
     setEditing(v);
     setName(v.name);
+    setPrinterIP(v.printer_ip ?? "");
     setPointPercentage(v.point_percentage ?? "");
     setIsNonBagiHasil(!!v.is_non_bagi_hasil);
     setModalOpen(true);
@@ -66,6 +69,7 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
     setModalOpen(false);
     setEditing(null);
     setName("");
+    setPrinterIP("");
     setPointPercentage("");
     setIsNonBagiHasil(false);
     createResult?.reset?.();
@@ -76,6 +80,7 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
     if (!name.trim()) return;
     const payload = {
       name: name.trim(),
+      printer_ip: printerIP.trim(),
       point_percentage: Number(pointPercentage || 0),
       is_non_bagi_hasil: isNonBagiHasil,
       ...(franchisorId ? { franchisor_id: franchisorId } : {}),
@@ -288,6 +293,15 @@ export const FranchiseCategoryTab: React.FC<FranchiseCategoryTabProps> = ({
               onChange={(e) => setPointPercentage(e.target.value)}
               placeholder='Contoh: 1'
               hint='Rate point belanja kategori ini (0–100). 0 = tidak dapat point.'
+              variant='primary'
+            />
+          </div>
+          <div className='mt-4'>
+            <Input
+              label='IP Printer'
+              value={printerIP}
+              onChange={(e) => setPrinterIP(e.target.value)}
+              placeholder='Contoh: 192.168.1.10'
               variant='primary'
             />
           </div>
