@@ -48,6 +48,7 @@ const POSCategoryListPage: React.FC = () => {
   const [editingItem, setEditingItem] = useState<any | null>(null);
   const [formData, setFormData] = useState({
     name: "",
+    printer_ip: "",
     point_percentage: "" as string | number,
     is_non_bagi_hasil: false,
   });
@@ -67,6 +68,7 @@ const POSCategoryListPage: React.FC = () => {
           setEditingItem(row);
           setFormData({
             name: row?.name ?? "",
+            printer_ip: row?.printer_ip ?? "",
             point_percentage: row?.point_percentage ?? "",
             is_non_bagi_hasil: !!row?.is_non_bagi_hasil,
           });
@@ -158,13 +160,14 @@ const POSCategoryListPage: React.FC = () => {
   const handleCloseModal = () => {
     setModalOpen(false);
     setEditingItem(null);
-    setFormData({ name: "", point_percentage: "", is_non_bagi_hasil: false });
+    setFormData({ name: "", printer_ip: "", point_percentage: "", is_non_bagi_hasil: false });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const payload = {
       name: formData.name,
+      printer_ip: formData.printer_ip,
       point_percentage: Number(formData.point_percentage || 0),
       is_non_bagi_hasil: formData.is_non_bagi_hasil,
       ...(franchisorId ? { franchisor_id: franchisorId } : {}),
@@ -310,6 +313,16 @@ const POSCategoryListPage: React.FC = () => {
               hint='Rate point belanja kategori ini (0–100). 0 = tidak dapat point.'
               variant='primary'
               error={FormState?.errors?.point_percentage as string}
+            />
+            <Input
+              label='IP Printer'
+              value={formData.printer_ip}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, printer_ip: e.target.value }))
+              }
+              placeholder='Contoh: 192.168.1.10'
+              variant='primary'
+              error={FormState?.errors?.printer_ip as string}
             />
             <Checkbox
               label='Non Bagi Hasil'

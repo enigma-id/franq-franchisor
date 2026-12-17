@@ -19,12 +19,14 @@ export const POSCategoryForm: React.FC<POSCategoryFormProps> = ({
 }) => {
   const [formData, setFormData] = useState<POSCategoryCreateRequest>({
     name: "",
+    printer_ip: "",
   });
 
   useEffect(() => {
     if (initialData) {
       setFormData({
         name: initialData.name,
+        printer_ip: initialData.printer_ip ?? "",
       });
     }
   }, [initialData]);
@@ -44,6 +46,14 @@ export const POSCategoryForm: React.FC<POSCategoryFormProps> = ({
             required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+          />
+          <Input
+            label="IP Printer"
+            placeholder="Contoh: 192.168.1.10"
+            value={formData.printer_ip ?? ""}
+            onChange={(e) =>
+              setFormData({ ...formData, printer_ip: e.target.value })
+            }
           />
         </div>
       </div>
