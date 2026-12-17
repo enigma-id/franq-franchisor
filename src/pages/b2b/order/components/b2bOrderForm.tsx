@@ -293,17 +293,12 @@ export const B2BOrderForm: React.FC<B2BOrderFormProps> = ({
     });
   };
 
-  // Ganti franchise → reset customer & daftar menu (data tergantung brand).
+  // Ganti franchise → reset daftar menu (data tergantung brand); customer global.
   const handleFranchiseChange = (item: RemoteOption | null) => {
     setFranchise(item);
-    setCustomerSelected(null);
     setFormData((prev) => ({
       ...prev,
       franchisor_id: typeof item?.id === "string" ? item.id : "",
-      customer_id: "",
-      customer_name: "",
-      customer_phone: "",
-      customer_address: "",
       items: [
         {
           menuSelected: null,
@@ -421,16 +416,12 @@ export const B2BOrderForm: React.FC<B2BOrderFormProps> = ({
               label="Customer"
               placeholder="Cari & pilih customer..."
               value={customerSelected}
-              disabled={!formData.franchisor_id}
               hook={customersResult as any}
               fetchData={(page, search) =>
                 getCustomers({
                   page,
                   search,
                   is_active: "true",
-                  ...(formData.franchisor_id
-                    ? { franchisor_id: formData.franchisor_id }
-                    : {}),
                 })
               }
               getLabel={(item: any) => item?.name ?? ""}
@@ -440,7 +431,6 @@ export const B2BOrderForm: React.FC<B2BOrderFormProps> = ({
               getValue={(item: any) => item?.id}
               onChange={(item: any) => handleCustomerChange(item)}
               onClear={handleCustomerClear}
-              watchKey={formData.franchisor_id}
               error={
                 typeof FormState?.errors?.customer_id === "string"
                   ? FormState.errors.customer_id

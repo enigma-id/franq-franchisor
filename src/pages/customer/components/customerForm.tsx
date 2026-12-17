@@ -2,15 +2,8 @@
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui";
 import { useAppSelector } from "@/hooks";
-import { useFranchisorList } from "@/services/franchisor/hooks";
-import { useIsSuperuser } from "@/utils/permission";
-import type { FranchisorRow } from "@/services/types/franchisor";
-
-/** Brand yang dipakai superuser — di-resolve via GET /franchisor?search=Sukabread. */
-const SUPERUSER_BRAND_SEARCH = "Sukabread";
 
 export interface CustomerFormData extends Record<string, unknown> {
-  franchisor_id?: string;
   name: string;
   phone: string;
   address: string;
@@ -30,14 +23,8 @@ export function CustomerForm({
   onSubmit,
 }: CustomerFormProps) {
   const FormState = useAppSelector((s) => s.form);
-  const isSuperuser = useIsSuperuser();
-  const { get: getFranchisors, getResult: franchisorsResult } =
-    useFranchisorList();
-
-  const isCreateMode = !initialData;
 
   const [formData, setFormData] = useState<CustomerFormData>({
-    franchisor_id: "",
     name: "",
     phone: "",
     address: "",
@@ -48,7 +35,6 @@ export function CustomerForm({
   useEffect(() => {
     if (initialData) {
       setFormData({
-        franchisor_id: initialData.franchisor_id ?? "",
         name: initialData.name ?? "",
         phone: initialData.phone ?? "",
         address: initialData.address ?? "",
@@ -58,32 +44,9 @@ export function CustomerForm({
     }
   }, [initialData]);
 
-  // Superuser tidak terikat satu brand → resolve brand Sukabread dari daftar
-  // franchisor, lalu pakai id-nya sebagai franchisor_id (field select disembunyikan).
-  useEffect(() => {
-    if (!isSuperuser || !isCreateMode) return;
-    getFranchisors({ page: 1, search: SUPERUSER_BRAND_SEARCH });
-  }, [isSuperuser, isCreateMode, getFranchisors]);
-
-  useEffect(() => {
-    if (!isSuperuser || !isCreateMode) return;
-    const list = (franchisorsResult?.data?.data ?? []) as unknown as FranchisorRow[];
-    const brand =
-      list.find((f) => f?.name?.toLowerCase().includes("sukabread")) ?? list[0];
-    if (brand?.id) {
-      setFormData((prev) =>
-        prev.franchisor_id === brand.id ? prev : { ...prev, franchisor_id: brand.id },
-      );
-    }
-  }, [isSuperuser, isCreateMode, franchisorsResult]);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit({
-      ...formData,
-      // Hanya dikirim saat create; backend PUT customer tidak menerima franchisor_id.
-      franchisor_id: isCreateMode ? formData.franchisor_id || undefined : undefined,
-    });
+    onSubmit(formData);
   };
 
   return (
