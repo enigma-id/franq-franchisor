@@ -359,6 +359,12 @@ const B2BOrderDetailPage: React.FC = () => {
                 </div>
                 <dl className='space-y-1'>
                   <div className='info-row'>
+                    <dt className='info-label'>Franchise</dt>
+                    <dd className='info-value'>
+                      {order.franchisor?.name || "-"}
+                    </dd>
+                  </div>
+                  <div className='info-row'>
                     <dt className='info-label'>Kode</dt>
                     <dd className='info-value'>{order.code}</dd>
                   </div>
