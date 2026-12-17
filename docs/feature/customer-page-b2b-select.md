@@ -4,6 +4,16 @@
 **Status:** Done
 **Repo:** `franq-franchisor` (React + Vite + Redux/RTK Query)
 
+> **Revisi 2026-12-17 — Customer jadi global.**
+> Customer tidak lagi terikat franchisor: kolom `customer.franchisor_id` di-drop
+> lewat migration `20261217000001_customer_global`, list tidak lagi memfilter
+> franchisor, create tidak mewajibkan `franchisor_id`, dan uniqueness
+> (name/phone) berlaku global. Di frontend: auto-fill brand "Sukabread" di form
+> dihapus, filter Franchise & kolom Franchise di list customer dihapus, dan
+> select Customer di form B2B Order kini independen dari franchise (tidak
+> di-filter `franchisor_id`, tidak disabled menunggu franchise, dan ganti
+> franchise tidak me-reset customer).
+
 ---
 
 ## Problem
@@ -15,7 +25,7 @@
 
 ## Backend (referensi)
 
-- Tabel `customer`: `id, franchisor_id, name, phone, address, email, note, is_active, is_deleted, created_by/at, updated_by/at`.
+- Tabel `customer`: `id, name, phone, address, email, note, is_active, is_deleted, created_by/at, updated_by/at` (global, tanpa `franchisor_id` sejak revisi 2026-12-17).
 - REST: `GET/POST /customer`, `GET/PUT/DELETE /customer/{id}`, `PUT /customer/{id}/activate|deactivate` — write gate `svc-franchisor.b2b.manage`.
 - `b2b_order` punya `customer_id` FK opsional + relasi `customer` + kolom snapshot `customer_name/phone/address`.
 - Create B2B order DTO menerima `customer_id`; jika diisi → backend **menimpa** snapshot dari master customer.
